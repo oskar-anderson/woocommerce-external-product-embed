@@ -37,7 +37,8 @@
  * 	)
  * )
  *
- * $wcepe_loop['class'] will output 'first' or 'last' for columns support.
+ * $wcepe_loop['class'] will output 'first' or 'last' for columns support on WooCommerce sites.
+ * Non-WooCommerce site uses CSS grid layout.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

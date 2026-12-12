@@ -10,91 +10,51 @@
 }
 
 /**
- * Products loop - columns
+ * Products loop - grid
+ *
+ * The shortcode's columns (1-6, default 4), and at most two on small screens.
  */
+.wcepe_products_wrap.columns-1 { --wcepe-columns: 1; }
+.wcepe_products_wrap.columns-2 { --wcepe-columns: 2; }
+.wcepe_products_wrap.columns-3 { --wcepe-columns: 3; }
+.wcepe_products_wrap.columns-4 { --wcepe-columns: 4; }
+.wcepe_products_wrap.columns-5 { --wcepe-columns: 5; }
+.wcepe_products_wrap.columns-6 { --wcepe-columns: 6; }
+
+@media ( max-width: 768px ) {
+	.wcepe_products_wrap:not(.columns-1) { --wcepe-columns: 2; }
+}
+
 .wcepe_products_wrap ul.wcepe_products {
-	clear: both;
+	display: grid;
+	/* Equal columns. minmax(0, ...) stops a long name from widening its column. */
+	grid-template-columns: repeat(var(--wcepe-columns, 4), minmax(0, 1fr));
+	gap: 2rem 1rem;
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+	font-size: 16px;
 }
 
 .wcepe_products_wrap li.wcepe_product {
-	float: left;
-	margin: 0 3.8% 2.992em 0;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
 	padding: 0;
-	position: relative;
-	width: 22.05%;
-	margin-left: 0;
-	clear: none;
+	list-style: none outside;
+	font-size: .900em;
+	text-align: center;
+	overflow-wrap: break-word;
 }
 
-.wcepe_products_wrap li.first {
-	clear: both !important;
-}
-
-.wcepe_products_wrap li.last {
-	margin-right: 0;
-}
-
-.wcepe_products_wrap.columns-1 li.wcepe_product {
-	width: 100%;
-	margin-right: 0;
-}
-
-.wcepe_products_wrap.columns-2 li.wcepe_product {
-	width: 48%;
-}
-
-.wcepe_products_wrap.columns-3 li.wcepe_product {
-	width: 30.75%;
-}
-
-.wcepe_products_wrap.columns-5 li.wcepe_product {
-	width: 16.95%;
-}
-
-.wcepe_products_wrap.columns-6 li.wcepe_product {
-	width: 13.5%;
-}
-
-@media ( max-width: 768px ) {
-	.wcepe_products_wrap li.wcepe_product {
-		width: 100%;
-	}
-
-	.wcepe_products_wrap li.wcepe_product img {
-		max-width: 300px;
-	}
+/* Some themes draw bullets in lists. */
+ul.wcepe_products li.wcepe_product::before {
+	content: none;
 }
 
 /**
  * Products loop - styles
  */
-.wcepe_products_wrap ul.wcepe_products {
-	margin-left: 0;
-	margin-bottom: 0;
-	clear: both;
-	font-size: 16px;
-}
-
-ul.wcepe_products:before {
-	content: "";
-	display: table;
-}
-
-ul.wcepe_products:after, ul.wcepe_products:before {
-	content: "";
-	display: table;
-	clear: both;
-}
-
-.wcepe_products_wrap li.wcepe_product {
-	list-style: none outside;
-	font-size: .900em;
-	margin-left: 0;
-	margin-bottom: 4.235801032em;
-	text-align: center;
-	position: relative;
-}
-
 li.wcepe_product a {
 	display: block;
 	text-decoration: none;
@@ -190,6 +150,8 @@ li.wcepe_product .price ins {
 }
 
 li.wcepe_product .button {
+	align-self: center;
+	margin-top: auto;
 	margin-bottom: .236em;
 	background-color: #eeeeee;
 	border: none;

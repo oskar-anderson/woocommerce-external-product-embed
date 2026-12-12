@@ -91,6 +91,8 @@ class WCEPE_Shortcodes {
 
 			do_action( 'wcepe_shortcode_after_products_loop', $atts );
 
+			// Reset the loop so another shortcode on the page counts from 1.
+			unset( $GLOBALS['wcepe_loop'] );
 		}
 
 		$opening = apply_filters( 'wcepe_products_loop_wrapper_open', '<div class="woocommerce wcepe_products_wrap columns-' . $atts['columns'] . '"><ul class="wcepe_products products">', $atts );

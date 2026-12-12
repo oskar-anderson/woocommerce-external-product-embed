@@ -41,7 +41,7 @@ There are some additional attributes that can also effect what is displayed.
 - `orderby` - Can be set to title, menu_order, date, modified, id, include, slug or price.
 - `order` - Set to asc or desc.
 - `number` - Will determine how many products are shown.
-- `columns` - Determine how many columns should be when displayed.
+- `columns` - How many columns to show (1-6). Screens up to 768px wide show at most two.
 - `button` - Enter custom text for the "add to cart" button.
 - `hide` - List certain parts of the product display you would like to hide. Can be set to image, title, rating, onsale, price, and/or button.
 
@@ -83,11 +83,6 @@ The `wcepe_products_loop_wrapper_open` and `wcepe_products_loop_wrapper_open` fi
 To find the Product ID, go to the products page in WooCommerce, hover over the product and the ID will appear as seen [here](http://cld.wthms.co/1RbKGK).
 
 To find the Category ID, go to Products > Categories and click "Edit" for a specific category. Then look in page's URL for `tag_ID=X`, where X is the category ID. Here is [an example](http://cld.wthms.co/1Tgp0W).
-
-#### Why don't the products look good on my website?
-I tried my best to replicate WooCommerce's default styling, but ultimately it is impossible to be compatible with all WordPress themes. So you may need to customize the CSS some.
-
-When WooCommerce is also enabled on the website where this plugin is installed, I disable the plugin's stylesheet so WooCommerce can take over the styling. You can also disable the stylesheet and use only your own styles if you would like to.
 
 ## Common Problems
 Here are a few steps you can take if things don't seem to be working.
